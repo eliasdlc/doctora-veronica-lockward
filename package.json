@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "build:cf": "DEPLOY_TARGET=cloudflare next build && node scripts/cf-postbuild.mjs",
+    "preview:cf": "pnpm build:cf && npx wrangler@4 dev",
+    "deploy:cf": "pnpm build:cf && npx wrangler@4 deploy"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
